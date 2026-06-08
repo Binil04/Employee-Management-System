@@ -1,0 +1,7 @@
+target/
+.idea/
+.vscode/
+*.log
+
+# Application secrets
+src/main/resources/application.properties

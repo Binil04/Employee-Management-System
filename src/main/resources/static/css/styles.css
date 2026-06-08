@@ -1,0 +1,508 @@
+/* ==========================================================================
+   EMS Custom Premium Stylesheet (Sleek Dark Theme)
+   ========================================================================== */
+
+:root {
+    --bg-base: #0f172a;        /* slate-900 */
+    --bg-surface: #1e293b;     /* slate-800 */
+    --bg-sidebar: #0b1329;     /* Deep navy */
+    --bg-input: #0b0f19;       /* Dark input field */
+    --border-color: #334155;   /* slate-700 */
+    
+    --primary-indigo: #6366f1; /* Indigo-500 */
+    --primary-indigo-hover: #4f46e5;
+    --primary-indigo-light: rgba(99, 102, 241, 0.15);
+    
+    --text-main: #f8fafc;      /* slate-50 */
+    --text-muted: #94a3b8;     /* slate-400 */
+    
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    
+    --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+    --hover-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Reset & Base Setup */
+body {
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    font-family: var(--font-family);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Application Wrapper Grid Layout */
+.app-container {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+}
+
+@media (max-width: 991.98px) {
+    .app-container {
+        grid-template-columns: 1fr; /* Collapse sidebar on mobile */
+    }
+    .sidebar {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   SIDEBAR COMPONENT
+   ========================================================================== */
+.sidebar {
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    padding: 1.5rem;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 2rem;
+}
+
+.text-indigo {
+    color: var(--primary-indigo) !important;
+}
+
+.bg-indigo-subtle {
+    background-color: var(--primary-indigo-light) !important;
+    color: var(--primary-indigo) !important;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-grow: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: var(--hover-transition);
+}
+
+.nav-item i {
+    font-size: 1.25rem;
+}
+
+.nav-item:hover {
+    color: var(--text-main);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.nav-item.active {
+    color: var(--text-main);
+    background-color: var(--primary-indigo-light);
+    border-left: 4px solid var(--primary-indigo);
+    border-top-left-radius: 2px;
+    border-bottom-left-radius: 2px;
+}
+
+.sidebar-footer {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   TOPBAR COMPONENT
+   ========================================================================== */
+.topbar {
+    background-color: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.profile-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 50px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--primary-indigo);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   PANEL CARDS & UTILITIES
+   ========================================================================== */
+.panel-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.panel-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-body {
+    padding: 1.5rem;
+}
+
+/* Metric Cards Dashboard */
+.metric-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--card-shadow);
+    position: relative;
+    overflow: hidden;
+    transition: var(--hover-transition);
+}
+
+.metric-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(99, 102, 241, 0.4);
+}
+
+.metric-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.metric-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.metric-label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.metric-value {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.metric-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background-color: var(--primary-indigo-light);
+    color: var(--primary-indigo);
+}
+
+/* Department Summary Items */
+.dept-card {
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.25rem;
+    transition: var(--hover-transition);
+}
+
+.dept-card:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.progress-bar-indigo {
+    background-color: var(--primary-indigo);
+}
+
+/* ==========================================================================
+   BUTTONS AND INPUTS
+   ========================================================================== */
+.btn-indigo {
+    background-color: var(--primary-indigo);
+    color: white;
+    font-weight: 500;
+    border: 1px solid var(--primary-indigo);
+    transition: var(--hover-transition);
+}
+
+.btn-indigo:hover {
+    background-color: var(--primary-indigo-hover);
+    color: white;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+}
+
+.form-control, .form-select {
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    transition: var(--hover-transition);
+}
+
+.bg-dark-input {
+    background-color: var(--bg-input) !important;
+}
+
+.border-dark-border {
+    border-color: var(--border-color) !important;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--bg-input);
+    border-color: var(--primary-indigo) !important;
+    box-shadow: 0 0 0 3px var(--primary-indigo-light);
+    color: white;
+}
+
+/* ==========================================================================
+   TABLE COMPONENT
+   ========================================================================== */
+
+/*
+ * Override Bootstrap 5's CSS variables so every <td> and <th> in this table
+ * gets a dark background. Without this, Bootstrap's --bs-body-bg (#fff)
+ * bleeds through the transparent table cells, making light-colored text
+ * (like `text-white`) completely unreadable.
+ */
+.table-dark-theme {
+    /* Semantic color token for all table text */
+    color: var(--text-main);
+
+    /* Override Bootstrap's table CSS variables to enforce dark backgrounds */
+    --bs-table-bg: var(--bg-surface);
+    --bs-table-striped-bg: var(--bg-surface);
+    --bs-table-hover-bg: rgba(99, 102, 241, 0.06);
+    --bs-table-color: var(--text-main);
+    --bs-table-border-color: var(--border-color);
+}
+
+.table-dark-theme th {
+    background-color: rgba(255, 255, 255, 0.02);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1rem 1.5rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.table-dark-theme td {
+    /* Explicitly set background so Bootstrap's white body bg doesn't bleed through */
+    background-color: var(--bg-surface);
+    color: var(--text-main);     /* Default: bright near-white (#f8fafc) for all cells */
+    padding: 1.1rem 1.5rem;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.table-dark-theme tbody tr {
+    transition: var(--hover-transition);
+}
+
+.table-dark-theme tbody tr:hover td {
+    background-color: rgba(99, 102, 241, 0.06);
+}
+
+/* --- Semantic column color classes ---
+ * Use these in app.js instead of Bootstrap's `text-white` / `text-muted`
+ * so that color decisions live in CSS, not scattered across JS strings.
+ */
+
+/* Primary data: Employee Name, Salary — high-visibility bright white */
+.td-primary {
+    color: #f1f5f9 !important;   /* slate-100 — bright, high contrast on dark bg */
+    font-weight: 600;
+}
+
+/* Salary specifically: right-aligned, slightly accented */
+.td-salary {
+    color: #e2e8f0 !important;   /* slate-200 — clear and readable */
+    font-weight: 500;
+}
+
+/* Secondary data: Email, Designation — readable but visually de-emphasised */
+.td-secondary {
+    color: #94a3b8 !important;   /* slate-400 — matches --text-muted */
+}
+
+/* Email link override — inherits td-secondary tone */
+.td-email-link {
+    color: #94a3b8 !important;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.td-email-link:hover {
+    color: var(--primary-indigo) !important;
+    text-decoration: underline;
+}
+
+.sortable {
+    cursor: pointer;
+}
+
+.sortable:hover {
+    color: var(--text-main);
+}
+
+/* Small utility for action icon buttons in the table */
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: var(--hover-transition);
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 0.35em 0.8em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.status-active {
+    background-color: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.status-inactive {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* ==========================================================================
+   PAGINATION
+   ========================================================================== */
+.pagination-dark .page-link {
+    background-color: var(--bg-surface);
+    border-color: var(--border-color);
+    color: var(--text-muted);
+    transition: var(--hover-transition);
+}
+
+.pagination-dark .page-link:hover {
+    background-color: var(--primary-indigo-light);
+    color: var(--text-main);
+    border-color: var(--primary-indigo);
+}
+
+.pagination-dark .page-item.active .page-link {
+    background-color: var(--primary-indigo);
+    border-color: var(--primary-indigo);
+    color: white;
+}
+
+.pagination-dark .page-item.disabled .page-link {
+    background-color: rgba(255, 255, 255, 0.02);
+    border-color: var(--border-color);
+    color: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   VIEW SWITCHER TRANSITIONS
+   ========================================================================== */
+.page-view {
+    display: none;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.page-view.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   MODALS AND TOASTS
+   ========================================================================== */
+.modal-dark-theme .modal-content {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+}
+
+.modal-dark-theme .modal-header {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-dark-theme .modal-footer {
+    border-top: 1px solid var(--border-color);
+}
+
+.bg-dark-profile {
+    background-color: var(--bg-input);
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+}
+
+/* Form Validation feedback overrides */
+.form-control.is-invalid, .form-select.is-invalid {
+    border-color: #ef4444 !important;
+    background-image: none; /* remove bootstrap default icon for dark design */
+}
+
+.invalid-feedback {
+    color: #ef4444;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
